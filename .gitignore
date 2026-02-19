@@ -1,0 +1,22 @@
+# -----------------------------------------------
+# BirdEye PowerShell Module — .gitignore
+# -----------------------------------------------
+
+# Config files containing API keys — NEVER commit these
+*.json
+
+# Log output
+logs/
+*.log
+
+# PowerShell session / temp files
+*.ps1xml
+*.psproj
+*.psproj.user
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
