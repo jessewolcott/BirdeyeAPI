@@ -75,7 +75,7 @@ param(
 $VerbosePreference = 'Continue'
 Import-Module (Join-Path $PSScriptRoot '../BirdEye/BirdEye.psd1') -Force
 
-$outputFile = "BirdEye_${ReportType}_$(Get-Date -Format 'yyyyMMdd_HHmmss').json"
+$outputFile = Join-Path $PSScriptRoot "BirdEye_${ReportType}_$(Get-Date -Format 'yyyyMMdd_HHmmss').csv"
 
 switch ($ReportType) {
 
@@ -134,7 +134,5 @@ switch ($ReportType) {
     }
 }
 
-$result | ConvertTo-Json -Depth 10 | Out-File -FilePath $outputFile -Encoding UTF8
+$result | Export-Csv -NoTypeInformation -Encoding utf8 -Path $outputFile
 Write-Verbose "Results exported to: $outputFile"
-
-return $result

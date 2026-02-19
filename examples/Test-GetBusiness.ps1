@@ -27,7 +27,7 @@ try {
     Write-Verbose "  ID              : $($response.id)"
     Write-Verbose "  Business Number : $($response.businessNumber)"
 
-    return $response
+    $response
 }
 catch {
     $statusCode = $_.Exception.Response.StatusCode.value__

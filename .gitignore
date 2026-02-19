@@ -5,6 +5,9 @@
 # Config files containing API keys — NEVER commit these
 *.json
 
+# Results 
+*.csv
+
 # Log output
 logs/
 *.log

@@ -21,7 +21,7 @@ try {
         Write-Verbose "  Negative (1-2★): $(($arr | Where-Object { $_.rating -le 2 }).Count)"
     }
 
-    return $reviews
+    $reviews
 }
 catch {
     Write-Error "Review summary failed: $_"

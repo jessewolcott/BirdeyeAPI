@@ -50,8 +50,6 @@ foreach ($loc in $locations) {
     Write-Verbose "  Review Count    : $($loc.count)"
 }
 
-$outputFile = "BirdEye_ReviewsRatingByLocation_$(Get-Date -Format 'yyyyMMdd_HHmmss').json"
-$locations | ConvertTo-Json -Depth 10 | Out-File -FilePath $outputFile -Encoding UTF8
+$outputFile = Join-Path $PSScriptRoot "BirdEye_ReviewsRatingByLocation_$(Get-Date -Format 'yyyyMMdd_HHmmss').csv"
+$locations | Export-Csv -NoTypeInformation -Encoding utf8 -Path $outputFile
 Write-Verbose "Results exported to: $outputFile"
-
-return $locations

@@ -22,7 +22,7 @@ try {
     Write-Verbose "  Avg Rating : $($response.last30Days.avgRating.rating)"
     Write-Verbose "  Reviews    : $($response.last30Days.reviewCount.count)"
 
-    return $response
+    $response
 }
 catch {
     Write-Error "Dashboard test failed: $_"

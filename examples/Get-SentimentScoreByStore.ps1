@@ -85,8 +85,6 @@ foreach ($s in $sentimentSummaries) {
     Write-Verbose "    Reviews: $($s.TotalReviews)  Positive: $($s.Positive) ($($s.PositivePct)%)  Neutral: $($s.Neutral)  Negative: $($s.Negative) ($($s.NegativePct)%)  Score: $($s.SentimentScore)"
 }
 
-$outputFile = "BirdEye_SentimentByStore_$(Get-Date -Format 'yyyyMMdd_HHmmss').json"
-$sentimentSummaries | ConvertTo-Json -Depth 5 | Out-File -FilePath $outputFile -Encoding UTF8
+$outputFile = Join-Path $PSScriptRoot "BirdEye_SentimentByStore_$(Get-Date -Format 'yyyyMMdd_HHmmss').csv"
+$sentimentSummaries | Export-Csv -NoTypeInformation -Encoding utf8 -Path $outputFile
 Write-Verbose "Results exported to: $outputFile"
-
-return $sentimentSummaries

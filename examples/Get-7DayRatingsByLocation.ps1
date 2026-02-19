@@ -58,4 +58,6 @@ foreach ($loc in $result.Locations) {
 Write-Verbose ""
 Write-Verbose "Total reviews in window: $($result.TotalReviews)"
 
-return $result
+$outputFile = Join-Path $PSScriptRoot "BirdEye_7DayRatings_$(Get-Date -Format 'yyyyMMdd_HHmmss').csv"
+$result.Locations | Export-Csv -NoTypeInformation -Encoding utf8 -Path $outputFile
+Write-Verbose "Results exported to: $outputFile"

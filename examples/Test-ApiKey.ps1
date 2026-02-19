@@ -53,4 +53,4 @@ foreach ($test in $results.Keys) {
     Write-Verbose "  $($test.PadRight(12)) $($results[$test])"
 }
 
-return $results
+$results
